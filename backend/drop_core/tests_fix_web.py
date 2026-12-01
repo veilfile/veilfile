@@ -417,6 +417,9 @@ class BlogLoaderResilienceTests(_ContentDirMixin, TestCase):
         from blog import loader
 
         self.loader = loader
+        # The good posts, newest first, from the real posts dir: the
+        # list grows with every new post, so read it, do not hardcode it.
+        self.expected_slugs = [p.slug for p in loader.load_posts()]
         self.posts_dir = self._tmpdir(loader.POSTS_DIR)
         patcher = mock.patch.object(loader, "POSTS_DIR", self.posts_dir)
         patcher.start()
@@ -429,7 +432,7 @@ class BlogLoaderResilienceTests(_ContentDirMixin, TestCase):
         with self.assertLogs("blog.loader", level="WARNING") as logs:
             slugs = [p.slug for p in self.loader.load_posts()]
         self.assertIn(name, "\n".join(logs.output))
-        self.assertEqual(slugs, ["stop-pasting-screenshots-into-public-places", "introducing-veilfile"])
+        self.assertEqual(slugs, self.expected_slugs)
         for url in self.PAGES:
             with self.subTest(url=url), self.assertLogs("blog.loader", "WARNING"):
                 self.assertEqual(self.client.get(url).status_code, 200)
