@@ -21,7 +21,7 @@ The date and the shortened URL above are examples. The format is the real one.
 
 The URL stays alone on stdout. That detail matters. Scripts that capture the link with `url=$(veilfile push screenshot.png)` still get only the link. The expiry, the note, and the Files pointer go to stderr, where a human reads them and a script ignores them.
 
-The TTL note is the part worth paying attention to. Every plan has a maximum lifetime. Ask for more days than your plan allows with `--ttl-days` and the server lowers the lifetime to the plan maximum instead of refusing the upload. The note tells you what you got, not what you asked for. Before this change, that adjustment happened in silence. On the Free plan, you asked for 90 days, received 7, and had no way to know from the terminal.
+The TTL note is the part worth paying attention to. Every plan has a maximum lifetime. Ask for more days than your plan allows with `--ttl-days` and the server lowers the lifetime to the plan maximum instead of refusing the upload. The note tells you what you got, not what you asked for. Before this change, that adjustment happened in silence. On the Free plan, you asked for three months, received a week, and had no way to know from the terminal.
 
 If the server sends back an expiry the CLI cannot read, the push still succeeds. The URL prints, the Files pointer prints, and the expiry line stays out. A display problem never fails an upload that already worked.
 
